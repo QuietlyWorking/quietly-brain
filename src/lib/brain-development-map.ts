@@ -19,9 +19,12 @@
 // discipline.
 //
 // Called from src/routes/+page.server.ts so the map renders at build
-// time. Keep the SUPPORTER_NAMES list in sync with the quietly-os
-// equivalent and with memory/feedback_public_surfaces_no_supporter_names.md
-// when a new supporter is onboarded.
+// time. The supporter/youth/em-dash sweep now lives in the shared
+// src/lib/anonymity.ts module so this render path and the /council
+// render path can never drift to different name lists; add a newly
+// onboarded supporter there once, and both surfaces are covered.
+
+import { sweep } from './anonymity';
 
 export type Status =
 	| 'planned'
@@ -88,57 +91,6 @@ export interface DevMapRaw {
 	phases: Phase[];
 	nodes: MapNode[];
 	milestones: Milestone[];
-}
-
-// ---------- supporter-anonymity sweep ----------
-// Mirror of memory/feedback_public_surfaces_no_supporter_names.md.
-// Longest multi-word names first so they match before shorter tokens.
-
-const SUPPORTER_NAMES = [
-	'GreenCal Construction',
-	'Petersen Legacy Law',
-	'Gotham Good Dogs',
-	'Orange County Newspapers',
-	'Hazel Serrano',
-	'Serrano family',
-	'PetersenLegacyLaw',
-	'GothamGoodDogs',
-	'GreenCal',
-	'Serrano',
-	'Ramona',
-	'Elaine',
-	'OCN',
-	'Sandra'
-];
-
-// ---------- youth protection sweep ----------
-// Per 005 Operations/Directives/qwf_youth_protection_standard.md: never
-// name a student on a public surface. Brain Phase 0 content does not
-// reference any youth participants. This list is the framework for
-// future additions if a youth-name pattern needs explicit redaction.
-// Prefer hand-anonymized prose over relying on a sweep.
-
-const YOUTH_NAMES: string[] = [];
-
-const ANON_SUPPORTER = 'a supporter brand';
-const ANON_YOUTH = 'a program participant';
-
-// U+2014 em dash and U+2013 en dash by code point. This source stays
-// clean of the literal characters so the em-dash-scrub step does not
-// flag this file.
-const EM_DASH = '\u2014';
-const EN_DASH = '\u2013';
-
-export function sweep(text: string | undefined): string {
-	if (!text) return '';
-	let t = text.split(EM_DASH).join('...').split(EN_DASH).join('...');
-	for (const name of SUPPORTER_NAMES) {
-		if (t.includes(name)) t = t.split(name).join(ANON_SUPPORTER);
-	}
-	for (const name of YOUTH_NAMES) {
-		if (t.includes(name)) t = t.split(name).join(ANON_YOUTH);
-	}
-	return t;
 }
 
 // ---------- milestone computation ----------

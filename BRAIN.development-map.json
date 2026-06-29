@@ -2,10 +2,10 @@
   "$schema": "https://quietlyworking.org/schemas/roadmap/qos_development_map.v1.json",
   "meta": {
     "schemaVersion": 1,
-    "mapVersion": "1.0.0",
+    "mapVersion": "1.1.0",
     "createdAt": "2026-04-26",
-    "updatedAt": "2026-05-04",
-    "lastReviewedAt": "2026-05-04",
+    "updatedAt": "2026-06-29",
+    "lastReviewedAt": "2026-06-29",
     "owners": [
       "TIG"
     ],
@@ -59,6 +59,12 @@
         "change": "p4.brain.sr-reinforcement-capture toggled planned -> shipped. Build session executed Senior-Reviewer-with-2-track-fanout: orchestrator session authored locked decisions plus master capture plus corpus seed P17 plus dev-map planned-node, fanned out Track A (migration spec + helper v1.1.0 + SR prompt-template addition) to fresh session A and Track C (Lovable prompt 146) to fresh session C in parallel, independently verified each track before issuing APPROVED + REINFORCEMENT verdicts, sequenced unified commit pass after both returned approved (commit 6f9adc2ce, 5 files +1343/-16), applied migration 03 via Supabase Management API with 8 pre-flight + 8 post-apply validations all green (24 existing rows backfilled to issued_by='tig'; CHECK constraint enforced HTTP 400 on negative INSERT; idempotency re-run produced zero schema delta), TIG deployed and published Lovable prompt 146 in parallel, captured 7 inaugural Senior Reviewer cards on the live system covering surface-design + migration-discipline + verification-discipline + scope-discipline + ui-affordance-discipline + persistence-discipline + validation-discipline categories. Build map count: 15 of 28 -> 16 of 28 (57%). The Brain corpus is officially compounding from agent-derived reinforcements; the system that captures Senior Reviewer wisdom is itself built using Senior Reviewer wisdom.",
         "reason": "v1 of the Senior Reviewer Reinforcement Capture track ships fully end-to-end on the same day the brainstorm scoped it. Migration applied + helper deployed + Lovable prompt published + 7 inaugural cards landed + side-effect path verified + dev-map flipped. The dogfood thesis (the system can capture corpus-grade reinforcements from its own build session) validated with 7 cards instead of the 6 planned (one orchestrator-surfaced reinforcement on validation-path pivots earned its place from the migration apply session itself). Phase 4 polish track gets one more shipped node; the Brain MVP runtime now has a daytime daily-cadence companion to its overnight cadence.",
         "author": "TIG (decisions + verdicts) + Senior Reviewer orchestrator (Claude Opus 4.7) + Track A fresh session + Track C fresh session"
+      },
+      {
+        "date": "2026-06-29",
+        "change": "Added 4 shipped Deliberation Council nodes under p2 (p2.council.m1-proof, p2.council.m2-faculty, p2.council.m3-live-write, p2.council.m4-calibration), closing the drift where the Council shipped M1...M4 as code but never appeared on the public roadmap. Node count 28 -> 32; shipped 16 -> 20 (62%). Filed under p2 (Runtime) as one coherent organ rather than a new phase (schema PhaseId is fixed at p0...p5) or scattered across phases (a visitor would stop seeing the Council as one thing). Faculty disclosed by category and counts only; the auto-derived faculty contains named supporter advocates, so no faculty name ever enters a public artifact.",
+        "reason": "Ratified council verdict seq 12 (surface-design, approved 2026-06-28) determined the Council must appear on the public roadmap. This drift fix is Phase A1 of the brain-site Council-surfacing build.",
+        "author": "Chaplain TIG"
       }
     ]
   },
@@ -540,6 +546,150 @@
           "path": ".tmp/runs/phase-4-aqg-2026-04-28.json",
           "kind": "build-plan",
           "description": "Phase 4 first-light build plan. Specifies the 4-checkpoint design exercise; gitignored as part of .tmp/."
+        }
+      ]
+    },
+    {
+      "id": "p2.council.m1-proof",
+      "phase": "p2",
+      "label": "Deliberation Council M1: Proof Slice",
+      "status": "shipped",
+      "description": "Stands up the council.v1 persona schema and the deterministic engine: a constitutional Core Quorum (Compass Keeper with veto, the Contrarian, the Voice of the Served) plus hand-authored specialists deliberate one real question, and a Judge synthesizes a single verdict. Dry-run only at this milestone; no ledger writes.",
+      "why": "The Brain could record decisions but could not make them. M1 proves a values-native adversarial council can reason from the real values, voice, and system corpus and reach a verdict with genuine cross-persona disagreement, not a rubber stamp.",
+      "depends_on": [
+        "p1.brain.decisions-v1"
+      ],
+      "tags": [
+        "council",
+        "deliberation",
+        "runtime",
+        "proof-of-life"
+      ],
+      "timestamps": {
+        "shipped_at": "2026-06-28T09:00:00-07:00"
+      },
+      "files": [
+        {
+          "path": "005 Operations/Council/council.v1.schema.json",
+          "kind": "schema",
+          "description": "council.v1 persona-profile schema. Cascade-aware, QOS-style meta block; constitutional Core Quorum that a child fork can never down-weight or remove."
+        },
+        {
+          "path": "005 Operations/Council/QWF.council.json",
+          "kind": "instance",
+          "description": "Hand-authored roster: the three Core Quorum seats plus hand-authored specialists. Never machine-generated."
+        },
+        {
+          "path": "005 Operations/Execution/run_council.py",
+          "kind": "script",
+          "description": "The council engine: deterministic convener and seating, flagship deliberation, Compass-Keeper veto that forces KILL, Judge synthesis, and the verdict mapping."
+        },
+        {
+          "path": "005 Operations/Execution/validate_council.py",
+          "kind": "script",
+          "description": "Validator: schema, em-dash, core-quorum, grounded-specialist, merge invariants, idempotency, and the supporter sacred-guesthood hard-fail."
+        }
+      ]
+    },
+    {
+      "id": "p2.council.m2-faculty",
+      "phase": "p2",
+      "label": "Deliberation Council M2: Faculty Generator",
+      "status": "shipped",
+      "description": "Adds the auto-derivation generator that expands the faculty across QWF systems and brands, plus structured verdict types (binary, selection, ranking, open) that carry structured fields rather than prose. The faculty is derived from QWF system and brand profiles, never hand-curated per run; the Core Quorum is never generated.",
+      "why": "A council that only ever seats hand-authored specialists cannot scale to the breadth of the QWF ecosystem. Auto-derivation lets the right lenses seat themselves per question while the constitutional Core Quorum stays fixed.",
+      "depends_on": [
+        "p2.council.m1-proof"
+      ],
+      "tags": [
+        "council",
+        "deliberation",
+        "faculty",
+        "auto-derivation"
+      ],
+      "timestamps": {
+        "shipped_at": "2026-06-28T11:00:00-07:00"
+      },
+      "files": [
+        {
+          "path": "005 Operations/Execution/generate_council_personas.py",
+          "kind": "script",
+          "description": "Emits the derived faculty from the ecosystem registry and brand profiles. Non-destructive, idempotent via content hash; supporter references hard-guarded to the brands folder only."
+        },
+        {
+          "path": "005 Operations/Council/QWF.council.generated.json",
+          "kind": "instance",
+          "description": "Auto-derived faculty: system specialists, brand advocates, perspective-only supporter advocates, and a lore keeper. Merged over the hand-authored roster at convene-time; authored wins on id collision."
+        }
+      ]
+    },
+    {
+      "id": "p2.council.m3-live-write",
+      "phase": "p2",
+      "label": "Deliberation Council M3: Live Write + Ratification Gate",
+      "status": "shipped",
+      "description": "Drops the dry-run guard behind a live gate: the council writes a real pending decisions.v1 entry and an HQ card, and a ratification write-back syncs the canonical verdict state only after the human ratifies that card. Agent proposes; human ratifies. Every verdict lands novel and pending until then.",
+      "why": "A council whose verdicts cannot enter the ledger is a demo. The human-ratification gate is the safety property: the agent never promotes its own verdict to trusted precedent, so the corpus only grows through human-blessed entries.",
+      "depends_on": [
+        "p2.council.m2-faculty",
+        "p1.brain.append-script"
+      ],
+      "tags": [
+        "council",
+        "deliberation",
+        "human-in-the-loop",
+        "ledger"
+      ],
+      "timestamps": {
+        "shipped_at": "2026-06-28T14:00:00-07:00"
+      },
+      "files": [
+        {
+          "path": "005 Operations/Execution/update_brain_verdict_status.py",
+          "kind": "script",
+          "description": "The ratification write-back: reads the HQ card the human verdicted as source of truth, syncs the canonical verdict state pending to terminal, schema-validates, is atomic and reversible and idempotent, and logs the calibration pair."
+        },
+        {
+          "path": "005 Operations/Execution/append_decision.py",
+          "kind": "script",
+          "description": "Canonical writer the live gate calls: validates the entry against decisions.v1, writes the HQ card first, links it back into the entry trace, and rolls back on a failed JSON write."
+        },
+        {
+          "path": "005 Operations/Decisions/QWF.calibration_log.jsonl",
+          "kind": "instance",
+          "description": "Append-only calibration log: one record per ratification (the council's suggested lean versus the human's actual verdict, with agreement and category). The capture-before-autonomy signal."
+        }
+      ]
+    },
+    {
+      "id": "p2.council.m4-calibration",
+      "phase": "p2",
+      "label": "Deliberation Council M4: Calibration Meter",
+      "status": "shipped",
+      "description": "Adds the per-category calibration aggregator (how often the council's lean matched the human's actual verdict) plus a retrieval-miss log, so any move toward autonomy is gated on accumulated agreement data rather than on confidence. Accumulation is ongoing and human-triggered; the agent never convenes itself.",
+      "why": "Autonomy must be earned by a track record, not assumed. The calibration meter makes the council's reliability measurable per category, and the carve-out rules keep constitutional and hard-rule categories from ever graduating to autonomous handling.",
+      "depends_on": [
+        "p2.council.m3-live-write"
+      ],
+      "tags": [
+        "council",
+        "deliberation",
+        "calibration",
+        "anti-pattern-mitigation"
+      ],
+      "timestamps": {
+        "shipped_at": "2026-06-28T17:00:00-07:00"
+      },
+      "files": [
+        {
+          "path": "005 Operations/Execution/corpus_query.py",
+          "kind": "script",
+          "description": "Carries the calibration aggregator: per-category prediction-agreement rate over the calibration log, reversal rate over the ledger, a readout toward the graduation gate, and carve-out flagging for categories that may never graduate."
+        },
+        {
+          "path": "005 Operations/Execution/retrieval_miss_log.py",
+          "kind": "script",
+          "description": "Append-only instrumentation so the decision to build a richer retrieval layer fires on data, not vibes: logs each decision-time precedent query and its hit count, and computes the miss-rate alarm."
         }
       ]
     },

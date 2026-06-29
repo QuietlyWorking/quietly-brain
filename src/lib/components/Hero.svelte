@@ -44,6 +44,12 @@
 				<span aria-hidden="true">.</span>
 			</a>
 			<a
+				href="#council"
+				class="inline-flex items-center gap-2 rounded-sm border border-border bg-card/30 px-5 py-2.5 font-medium text-foreground transition hover:border-accent/60 hover:bg-card/60"
+			>
+				Meet the Council
+			</a>
+			<a
 				href="#build-map"
 				class="inline-flex items-center gap-2 rounded-sm border border-border bg-card/30 px-5 py-2.5 font-medium text-foreground transition hover:border-accent/60 hover:bg-card/60"
 			>

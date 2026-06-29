@@ -9,12 +9,17 @@
 	class="rounded-sm border border-dashed border-border/70 bg-card/20 p-5 text-sm text-muted-foreground"
 >
 	<strong class="font-mono text-xs uppercase tracking-wider text-foreground"
-		>Phase 3 placeholder</strong
+		>3 records . 3 categories . meter not yet open</strong
 	>
 	<p class="mt-2">
-		Per-category agreement-rate bars over the last 20 decisions. High-trust categories handle
-		autonomously; medium flag for spot-check; low re-escalate. Subcategorization prevents trust
-		inflation. Lights up in Phase 3, once the verdict mechanism and trust-meter calculation
-		ship.
+		Per-category agreement-rate bars: how often the council's lean matched the human's actual
+		verdict. High-trust categories handle autonomously; medium flag for spot-check; low
+		re-escalate. Subcategorization prevents trust inflation.
+	</p>
+	<p class="mt-2">
+		Today the calibration log holds 3 records across 3 categories, every one still at the
+		human-reviewed stage. A meter drawn from a sample that small would read as maturity that has
+		not been earned, so it stays closed. It opens once enough ratified decisions accumulate to
+		make a per-category rate honest.
 	</p>
 </div>

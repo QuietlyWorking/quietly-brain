@@ -1,4 +1,5 @@
 import { prepareMap, type DevMapRaw } from '$lib/brain-development-map';
+import { prepareCouncilSummary } from '$lib/council-summary';
 import type { PageServerLoad } from './$types';
 
 // Intentionally NOT prerendered: prerendered HTML is served directly
@@ -13,6 +14,11 @@ import type { PageServerLoad } from './$types';
 import devMapJson from '../../BRAIN.development-map.json';
 const devMap = prepareMap(devMapJson as unknown as DevMapRaw);
 
+// council-summary.json is a curated allowlist; prepareCouncilSummary()
+// asserts no protected name is present (fail-closed, build breaks on a
+// leak) and sweeps every string before the client receives it.
+const councilSummary = prepareCouncilSummary();
+
 export const load: PageServerLoad = async () => {
-	return { devMap };
+	return { devMap, councilSummary };
 };

@@ -3,7 +3,7 @@
 		<div
 			class="mb-10 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground"
 		>
-			<span class="font-mono">05</span>
+			<span class="font-mono">06</span>
 			<span>Open standard</span>
 		</div>
 

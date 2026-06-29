@@ -9,7 +9,7 @@
 		<div
 			class="mb-10 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground"
 		>
-			<span class="font-mono">04</span>
+			<span class="font-mono">05</span>
 			<span>What goes here next</span>
 		</div>
 

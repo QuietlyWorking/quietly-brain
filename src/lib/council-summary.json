@@ -1,0 +1,76 @@
+{
+  "_discipline": "CURATED ALLOWLIST, deny-by-default. This file is the single public disclosure of the Deliberation Council. It contains ONLY explicitly-safe fields: the mechanism, the three constitutional Core Quorum roles (safe to name), faculty COUNTS and CATEGORIES (never the names of system, brand, or supporter advocates), the reinforcement loop pointer, the ratification gate, and the honest current counts. NEVER add a verdict body, a category label that could re-identify, a supporter or brand name, or any youth detail. council-summary.ts sweeps this as a fail-closed backstop and breaks the build if a protected name ever appears here.",
+  "name": "The Deliberation Council",
+  "tagline": "A values-native adversarial council. The Brain's deliberation organ.",
+  "intro": "The Brain started as a ledger: it recorded choices after the fact. The Deliberation Council lets it actively deliberate. A convener seats a constitutional core plus the specialist lenses a question calls for, they argue from our real values, voice, and system corpus, and a Judge synthesizes one verdict. What you see here is the organ's shape and its discipline, never the content of any real verdict.",
+  "coreQuorum": {
+    "heading": "The Core Quorum",
+    "blurb": "Three constitutional seats are always at the table, whatever the question. They are roles, not people.",
+    "seats": [
+      {
+        "role": "Compass Keeper",
+        "note": "Guards the values and the people the work serves. Holds a veto: a hard-rule breach forces a kill, no matter how the rest of the room scores it."
+      },
+      {
+        "role": "The Contrarian",
+        "note": "Assumes the idea fails and argues the strongest honest case against it, so the best version of the objection is always heard."
+      },
+      {
+        "role": "The Voice of the Served",
+        "note": "Speaks as the donor-partner, the family, the person on the receiving end, and asks whether the choice makes them feel loved or processed."
+      }
+    ]
+  },
+  "faculty": {
+    "heading": "The faculty",
+    "blurb": "Beyond the constitutional core, a specialist faculty seats the lenses a given question needs and benches the rest. The faculty is disclosed here by category and count only. Some of these lenses speak for the people we serve, so they are never named on a public page.",
+    "total": 22,
+    "totalNote": "22 distinct personas across the council, of which 3 are the always-seated constitutional core.",
+    "categories": [
+      {
+        "label": "Constitutional Core Quorum, always seated",
+        "count": 3
+      },
+      {
+        "label": "System specialists, one per QWF operating system",
+        "count": 10
+      },
+      {
+        "label": "Program brand advocates",
+        "count": 3
+      },
+      {
+        "label": "Supporter-perspective advocates, perspective-taking only and never named",
+        "count": 3
+      },
+      {
+        "label": "Reasoning specialists",
+        "count": 2
+      },
+      {
+        "label": "Lore keeper",
+        "count": 1
+      }
+    ]
+  },
+  "loop": {
+    "heading": "How a verdict travels",
+    "blurb": "A council verdict lands NOVEL and pending. It rides the same three-state reinforcement loop every Brain decision does, and dissent travels with the verdict, verbatim and attributed. See How it works, above, for the loop itself.",
+    "states": [
+      "Approved",
+      "Approved with reinforcement",
+      "Redirected with reinforcement"
+    ]
+  },
+  "ratificationGate": {
+    "heading": "Agent proposes, human ratifies",
+    "blurb": "The council never promotes its own verdict to trusted precedent. Every verdict stays pending until a human ratifies it on the review card. That gate is separate from, and stricter than, the question of whether a verdict is correct: nothing reaches this public page until a second review clears its text as safe to publish."
+  },
+  "honestN": {
+    "heading": "Honest about today",
+    "blurb": "The council is operational, and it deliberates real questions. It is also young. We will not dress a small sample as maturity.",
+    "ratifiedDecisions": 3,
+    "categories": 3,
+    "note": "3 ratified decisions across 3 categories so far. The live verdict view and the per-category trust meter open once the corpus is large enough to be honest about, and once the second publication review is in place. Until then, this page shows the organ's shape, not its records."
+  }
+}
